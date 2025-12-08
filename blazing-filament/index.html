@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous Insight - 익명 소셜 플랫폼</title>
+    <meta name="description" content="AI 기반 모더레이션으로 안전하고 긍정적인 익명 커뮤니티. 자유롭게 생각을 공유하세요.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>로딩 중...</p>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🎭</div>
+                    <h1>Anonymous Insight</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" id="themeToggle" aria-label="테마 전환">
+                        <span class="icon">🌙</span>
+                    </button>
+                    <button class="btn-premium">
+                        <span class="icon">✨</span>
+                        Premium
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-card">
+                        <h2>카테고리</h2>
+                        <div class="category-list">
+                            <button class="category-btn active" data-category="all">
+                                <span class="icon">🌐</span>
+                                전체
+                            </button>
+                            <button class="category-btn" data-category="work">
+                                <span class="icon">💼</span>
+                                직장 스트레스
+                            </button>
+                            <button class="category-btn" data-category="life">
+                                <span class="icon">🌱</span>
+                                일상 고민
+                            </button>
+                            <button class="category-btn" data-category="hobby">
+                                <span class="icon">🎨</span>
+                                취미 공유
+                            </button>
+                            <button class="category-btn" data-category="health">
+                                <span class="icon">💚</span>
+                                정신 건강
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card stats-card">
+                        <h3>커뮤니티 통계</h3>
+                        <div class="stat-item">
+                            <span class="stat-label">활성 사용자</span>
+                            <span class="stat-value" id="statActiveUsers">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">오늘의 포스트</span>
+                            <span class="stat-value" id="statTodayPosts">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">AI 인사이트</span>
+                            <span class="stat-value" id="statAIInsights">0</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Feed -->
+                <section class="feed-section">
+                    <!-- Post Creation -->
+                    <div class="post-creation-card">
+                        <h2>익명으로 생각 공유하기</h2>
+                        <p class="subtitle">당신의 이야기는 안전하게 보호됩니다</p>
+
+                        <div class="category-selector">
+                            <select id="postCategory" class="category-select">
+                                <option value="work">💼 직장 스트레스</option>
+                                <option value="life">🌱 일상 고민</option>
+                                <option value="hobby">🎨 취미 공유</option>
+                                <option value="health">💚 정신 건강</option>
+                            </select>
+                        </div>
+
+                        <textarea id="postInput" class="post-input" placeholder="무엇을 생각하고 계신가요? 익명으로 자유롭게 표현하세요..."
+                            maxlength="500"></textarea>
+
+                        <div class="post-actions">
+                            <div class="char-counter">
+                                <span id="charCount">0</span> / 500
+                            </div>
+                            <button class="btn-post" id="submitPost" type="button">
+                                <span class="icon">📤</span>
+                                익명 게시
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AI Insight Card -->
+                    <div class="ai-insight-card" id="aiInsightCard" style="display: none;">
+                        <div class="ai-header">
+                            <span class="ai-icon">🤖</span>
+                            <h3>AI 인사이트</h3>
+                            <span class="ai-badge">Beta</span>
+                        </div>
+                        <p class="ai-insight-text" id="aiInsightText"></p>
+                        <div class="ai-actions">
+                            <button class="btn-secondary btn-small">
+                                <span class="icon">💡</span>
+                                더 알아보기
+                            </button>
+                            <button class="btn-icon" id="closeInsight">
+                                <span class="icon">✕</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Posts Feed -->
+                    <div class="posts-container" id="postsContainer">
+                        <!-- Posts will be dynamically inserted here -->
+                    </div>
+                </section>
+
+                <!-- Right Sidebar -->
+                <aside class="right-sidebar">
+                    <div class="sidebar-card trending-card">
+                        <h3>🔥 트렌딩 토픽</h3>
+                        <div class="trending-list">
+                            <div class="trending-item">
+                                <span class="trending-rank">1</span>
+                                <div class="trending-content">
+                                    <span class="trending-tag">#워라밸</span>
+                                    <span class="trending-count">2.3k 포스트</span>
+                                </div>
+                            </div>
+                            <div class="trending-item">
+                                <span class="trending-rank">2</span>
+                                <div class="trending-content">
+                                    <span class="trending-tag">#이직고민</span>
+                                    <span class="trending-count">1.8k 포스트</span>
+                                </div>
+                            </div>
+                            <div class="trending-item">
+                                <span class="trending-rank">3</span>
+                                <div class="trending-content">
+                                    <span class="trending-tag">#자기계발</span>
+                                    <span class="trending-count">1.5k 포스트</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card premium-promo">
+                        <div class="premium-icon">✨</div>
+                        <h3>Premium으로 업그레이드</h3>
+                        <ul class="premium-features">
+                            <li>🔍 고급 AI 인사이트</li>
+                            <li>💬 프라이빗 채팅룸</li>
+                            <li>🎨 커스텀 아바타</li>
+                            <li>📊 상세 분석</li>
+                        </ul>
+                        <button class="btn-premium-upgrade">
+                            월 ₩3,900
+                        </button>
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous Insight - 익명 소셜 플랫폼</title>
+    <meta name="description" content="AI 기반 모더레이션으로 안전하고 긍정적인 익명 커뮤니티. 자유롭게 생각을 공유하세요.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>로딩 중...</p>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🎭</div>
+                    <h1>Anonymous Insight</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" id="themeToggle" aria-label="테마 전환">
+                        <span class="icon">🌙</span>
+                    </button>
+                    <button class="btn-premium">
+                        <span class="icon">✨</span>
+                        Premium
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-card">
+                        <h2>카테고리</h2>
+                        <div class="category-list">
+                            <button class="category-btn active" data-category="all">
+                                <span class="icon">🌐</span>
+                                전체
+                            </button>
+                            <button class="category-btn" data-category="work">
+                                <span class="icon">💼</span>
+                                직장 스트레스
+                            </button>
+                            <button class="category-btn" data-category="life">
+                                <span class="icon">🌱</span>
+                                일상 고민
+                            </button>
+                            <button class="category-btn" data-category="hobby">
+                                <span class="icon">🎨</span>
+                                취미 공유
+                            </button>
+                            <button class="category-btn" data-category="health">
+                                <span class="icon">💚</span>
+                                정신 건강
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card stats-card">
+                        <h3>커뮤니티 통계</h3>
+                        <div class="stat-item">
+                            <span class="stat-label">활성 사용자</span>
+                            <span class="stat-value" id="statActiveUsers">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">오늘의 포스트</span>
+                            <span class="stat-value" id="statTodayPosts">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">AI 인사이트</span>
+                            <span class="stat-value" id="statAIInsights">0</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Feed -->
+                <section class="feed-section">
+                    <!-- Post Creation -->
+                    <div class="post-creation-card">
+                        <h2>익명으로 생각 공유하기</h2>
+                        <p class="subtitle">당신의 이야기는 안전하게 보호됩니다</p>
+
+                        <div class="category-selector">
+                            <select id="postCategory" class="category-select">
+                                <option value="work">💼 직장 스트레스</option>
+                                <option value="life">🌱 일상 고민</option>
+                                <option value="hobby">🎨 취미 공유</option>
+                                <option value="health">💚 정신 건강</option>
+                            </select>
+                        </div>
+
+                        <textarea id="postInput" class="post-input" placeholder="무엇을 생각하고 계신가요? 익명으로 자유롭게 표현하세요..."
+                            maxlength="500"></textarea>
+
+                        <div class="post-actions">
+                            <div class="char-counter">
+                                <span id="charCount">0</span> / 500
+                            </div>
+                            <button class="btn-post" id="submitPost" type="button">
+                                <span class="icon">📤</span>
+                                익명 게시
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AI Insight Card -->
+                    <div class="ai-insight-card" id="aiInsightCard" style="display: none;">
+                        <div class="ai-header">
+                            <span class="ai-icon">🤖</span>
+                            <h3>AI 인사이트</h3>
+                            <span class="ai-badge">Beta</span>
+                        </div>
+                        <p class="ai-insight-text" id="aiInsightText"></p>
+                        <div class="ai-actions">
+                            <button class="btn-secondary btn-small">
+                                <span class="icon">💡</span>
+                                더 알아보기
+                            </button>
+                            <button class="btn-icon" id="closeInsight">
+                                <span class="icon">✕</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Posts Feed -->
+                    <div class="posts-container" id="postsContainer">
+                        <!-- Posts will be dynamically inserted here -->
+                    </div>
+                </section>
+
+                <!-- Right Sidebar -->
+                <aside class="right-sidebar">
+                    <div class="sidebar-card trending-card">
+                        <h3>🔥 트렌딩 토픽</h3>
+                        <div class="trending-list">
+                            <div class="trending-item">
+                                <span class="trending-rank">1</span>
+                                <div class="trending-content">
+                                    <span class="trending-tag">#워라밸</span>
+                                    <span class="trending-count">2.3k 포스트</span>
+                                </div>
+                            </div>
+                            <div class="trending-item">
+                                <span class="trending-rank">2</span>
+                                <div class="trending-content">
+                                    <span class="trending-tag">#이직고민</span>
+                                    <span class="trending-count">1.8k 포스트</span>
+                                </div>
+                            </div>
+                            <div class="trending-item">
+                                <span class="trending-rank">3</span>
+                                <div class="trending-content">
+                                    <span class="trending-tag">#자기계발</span>
+                                    <span class="trending-count">1.5k 포스트</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card premium-promo">
+                        <div class="premium-icon">✨</div>
+                        <h3>Premium으로 업그레이드</h3>
+                        <ul class="premium-features">
+                            <li>🔍 고급 AI 인사이트</li>
+                            <li>💬 프라이빗 채팅룸</li>
+                            <li>🎨 커스텀 아바타</li>
+                            <li>📊 상세 분석</li>
+                        </ul>
+                        <button class="btn-premium-upgrade">
+                            월 ₩3,900
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ 설정</h2>
+                <button class="btn-icon close-modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="openaiApiKey">OpenAI API Key</label>
+                    <input type="password" id="openaiApiKey" placeholder="sk-..." class="full-width-input">
+                    <p class="help-text">
+                        <small>AI 인사이트를 생성하기 위해 OpenAI API 키가 필요합니다. 키는 브라우저에만 저장됩니다.</small>
+                    </p>
+                </div>
+                <div class="input-group">
+                    <label>AI 모델</label>
+                    <select id="aiModel" class="full-width-select">
+                        <option value="gpt-4o-mini">GPT-4o Mini (빠름/저렴)</option>
+                        <option value="gpt-4o">GPT-4o (고성능)</option>
+                        <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettings" class="btn-primary">저장하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Version (works without Firebase) -->
+    <script src="app-demo.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isPremiumUser() {
+      return isSignedIn() && 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isPremium == true;
+    }
+    
+    function isValidPost() {
+      return request.resource.data.content is string &&
+             request.resource.data.content.size() > 0 &&
+             request.resource.data.content.size() <= 500 &&
+             request.resource.data.category in ['work', 'life', 'hobby', 'health'];
+    }
+    
+    // Posts collection
+    match /posts/{postId} {
+      // Anyone can read posts
+      allow read: if true;
+      
+      // Only authenticated users can create posts
+      allow create: if isSignedIn() && 
+                      isValidPost() &&
+                      request.resource.data.userId == request.auth.uid;
+      
+      // Users can update their own posts (for reactions)
+      allow update: if isSignedIn();
+      
+      // Users can delete their own posts
+      allow delete: if isSignedIn() && 
+                      resource.data.userId == request.auth.uid;
+    }
+    
+    // Users collection
+    match /users/{userId} {
+      // Users can read their own data
+      allow read: if isSignedIn() && request.auth.uid == userId;
+      
+      // Users can create their own profile
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      
+      // Users can update their own profile
+      allow update: if isSignedIn() && request.auth.uid == userId;
+    }
+    
+    // Subscriptions collection
+    match /subscriptions/{subscriptionId} {
+      // Users can read their own subscriptions
+      allow read: if isSignedIn() && 
+                    resource.data.userId == request.auth.uid;
+      
+      // Only server can create/update subscriptions
+      allow create, update: if false;
+    }
+    
+    // Reports collection (for content moderation)
+    match /reports/{reportId} {
+      // Users can create reports
+      allow create: if isSignedIn();
+      
+      // Only admins can read reports
+      allow read: if false;
+    }
+  }
+}
