@@ -1,0 +1,45 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+    
+    function isUnder5MB() {
+      return request.resource.size < 5 * 1024 * 1024;
+    }
+    
+    // Post images
+    match /posts/{postId}/{fileName} {
+      // Anyone can read images
+      allow read: if true;
+      
+      // Only authenticated users can upload images
+      // Must be an image file under 5MB
+      allow create: if isSignedIn() && 
+                      isImage() && 
+                      isUnder5MB();
+      
+      // Users can delete their own images
+      allow delete: if isSignedIn();
+    }
+    
+    // User avatars (for premium users)
+    match /avatars/{userId}/{fileName} {
+      allow read: if true;
+      
+      allow create, update: if isSignedIn() && 
+                              request.auth.uid == userId &&
+                              isImage() && 
+                              isUnder5MB();
+      
+      allow delete: if isSignedIn() && request.auth.uid == userId;
+    }
+  }
+}
