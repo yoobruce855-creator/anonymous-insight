@@ -176,7 +176,7 @@ function showToast(title, description, type = 'success') {
     toast.innerHTML = `
         <div class="toast-content">
             <div class="toast-icon">${icons[type]}</div>
-            <div class="toast-message">
+            <div class.blade.php="toast-message">
                 <div class="toast-title">${title}</div>
                 <div class="toast-description">${description}</div>
             </div>
@@ -360,14 +360,14 @@ function updateCharCount() {
 }
 
 function toggleTheme() {
+    document.body.classList.toggle('light-theme');
+
+    const isLightTheme = document.body.classList.contains('light-theme');
+    localStorage.setItem('anonymousInsightTheme', isLightTheme ? 'light' : 'dark');
+
     const themeBtn = document.getElementById('themeToggle');
     const icon = themeBtn.querySelector('.icon');
-
-    if (icon.textContent === '🌙') {
-        icon.textContent = '☀️';
-    } else {
-        icon.textContent = '🌙';
-    }
+    icon.textContent = isLightTheme ? '🌙' : '☀️';
 
     themeBtn.style.transform = 'rotate(360deg)';
     setTimeout(() => {
@@ -381,6 +381,19 @@ function toggleTheme() {
 
 function initializeApp() {
     console.log('🎭 Anonymous Insight (Demo Mode) 초기화 중...');
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem('anonymousInsightTheme');
+    if (savedTheme === 'light') {
+        document.body.classList.add('light-theme');
+        const themeBtn = document.getElementById('themeToggle');
+        const icon = themeBtn.querySelector('.icon');
+        icon.textContent = '🌙';
+    } else {
+        const themeBtn = document.getElementById('themeToggle');
+        const icon = themeBtn.querySelector('.icon');
+        icon.textContent = '☀️';
+    }
 
     // Hide loading overlay
     const loadingOverlay = document.getElementById('loadingOverlay');
