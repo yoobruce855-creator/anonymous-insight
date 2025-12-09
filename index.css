@@ -3,7 +3,7 @@
    ======================================== */
 
 :root {
-    /* Color Palette - Premium Dark Theme */
+    /* Color Palette - Default Dark Theme */
     --color-bg-primary: #0a0e1a;
     --color-bg-secondary: #12172b;
     --color-bg-tertiary: #1a2038;
@@ -73,6 +73,28 @@
     --transition-slow: 350ms ease-in-out;
 }
 
+body.light-theme {
+    /* Color Palette - Light Theme */
+    --color-bg-primary: #f0f2f5;
+    --color-bg-secondary: #ffffff;
+    --color-bg-tertiary: #e9ecef;
+    --color-bg-card: rgba(255, 255, 255, 0.6);
+    --color-bg-hover: rgba(99, 102, 241, 0.08);
+
+    /* Text Colors */
+    --color-text-primary: #212529;
+    --color-text-secondary: #495057;
+    --color-text-tertiary: #6c757d;
+    --color-text-accent: #5c5fef;
+
+    /* Glass Effect */
+    --glass-bg: rgba(255, 255, 255, 0.5);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+
+    --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.2);
+}
+
 /* ========================================
    Reset & Base Styles
    ======================================== */
@@ -81,6 +103,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
 }
 
 body {
@@ -105,6 +128,13 @@ body::before {
         radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
     pointer-events: none;
     z-index: 0;
+    transition: opacity var(--transition-slow);
+}
+
+body.light-theme::before {
+    background:
+        radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 40%);
 }
 
 .app-container {
@@ -182,7 +212,7 @@ button {
     font-family: var(--font-family);
     cursor: pointer;
     border: none;
-    transition: all var(--transition-base);
+    /* transition is now global */
 }
 
 .btn-icon {
@@ -195,6 +225,7 @@ button {
     align-items: center;
     justify-content: center;
     font-size: var(--font-size-lg);
+    transition: all var(--transition-fast);
 }
 
 .btn-icon:hover {
@@ -214,6 +245,7 @@ button {
     align-items: center;
     gap: var(--spacing-sm);
     box-shadow: var(--shadow-glow);
+    transition: all var(--transition-base);
 }
 
 .btn-premium:hover {
@@ -231,6 +263,7 @@ button {
     align-items: center;
     gap: var(--spacing-sm);
     box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
 }
 
 .btn-post:hover {
@@ -273,6 +306,7 @@ button {
     font-weight: 600;
     font-size: var(--font-size-base);
     margin-top: var(--spacing-md);
+    transition: all var(--transition-base);
 }
 
 .btn-premium-upgrade:hover {
@@ -444,7 +478,6 @@ button {
     font-size: var(--font-size-base);
     font-family: var(--font-family);
     cursor: pointer;
-    transition: all var(--transition-base);
 }
 
 .category-select:hover {
@@ -468,7 +501,6 @@ button {
     font-size: var(--font-size-base);
     font-family: var(--font-family);
     resize: vertical;
-    transition: all var(--transition-base);
 }
 
 .post-input:focus {
@@ -783,6 +815,7 @@ button {
 .premium-promo .btn-premium-upgrade {
     background: white;
     color: var(--color-accent-primary);
+    transition: all var(--transition-base);
 }
 
 .premium-promo .btn-premium-upgrade:hover {
